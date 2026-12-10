@@ -17,16 +17,16 @@
   <circle cx="90" cy="39" r="7" fill="#FF5F56"/>
   <circle cx="114" cy="39" r="7" fill="#FFBD2E"/>
   <circle cx="138" cy="39" r="7" fill="#27C93F"/>
-  <text x="600" y="44" font-family="Consolas, monospace" font-size="14" fill="#8B949E" text-anchor="middle">bash — ./mp3reader</text>
+  <text x="600" y="44" font-family="Consolas, monospace" font-size="14" fill="#8B949E" text-anchor="middle">bash — make &amp;&amp; ./mp3.out</text>
 
   <!-- Terminal Content -->
   <g font-family="Consolas, Monaco, monospace" font-size="15">
     <!-- Line 1: Compile -->
-    <text x="90" y="92" fill="#00F0FF">$ gcc -Wall -Wextra -o mp3reader main.c reader.c id3v1.c id3v2.c view.c modify.c</text>
+    <text x="90" y="92" fill="#00F0FF">$ make</text>
 
     <!-- Line 2: View -->
     <text x="90" y="122" fill="#00F0FF" opacity="0">
-      $ ./mp3reader sample.mp3
+      $ ./mp3.out sample.mp3
       <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.15;0.2;1" dur="8s" repeatCount="indefinite"/>
     </text>
 
@@ -45,12 +45,12 @@
 
     <!-- Line 3: Modify -->
     <text x="90" y="336" fill="#FF2E93" opacity="0">
-      $ ./mp3reader -t "New Song Title" sample.mp3
+      $ ./mp3.out -t "New Song Title" sample.mp3
       <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.55;0.6;1" dur="8s" repeatCount="indefinite"/>
     </text>
 
     <!-- Blinking Cursor -->
-    <rect x="468" y="322" width="10" height="18" fill="#00F0FF">
+    <rect x="450" y="322" width="10" height="18" fill="#00F0FF">
       <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
     </rect>
   </g>
