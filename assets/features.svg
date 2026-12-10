@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Animated 3D Feature Cards">
+  <defs>
+    <linearGradient id="fBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161B22"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <filter id="fGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Card 1: Auto-Detect Engine -->
+  <g transform="translate(40, 30)" filter="url(#fGlow)">
+    <animateTransform attributeName="transform" type="translate" values="40,30; 40,20; 40,30" dur="4s" repeatCount="indefinite"/>
+    <!-- 3D Extruded Backplate -->
+    <rect x="8" y="8" width="340" height="250" rx="16" fill="#00F0FF" fill-opacity="0.18"/>
+    <rect x="0" y="0" width="340" height="250" rx="16" fill="url(#fBg)" stroke="#00F0FF" stroke-width="1.5"/>
+    <circle cx="46" cy="48" r="22" fill="#00F0FF" fill-opacity="0.15" stroke="#00F0FF" stroke-width="1.5"/>
+    <text x="46" y="55" font-family="Segoe UI, sans-serif" font-size="20" text-anchor="middle" fill="#00F0FF">⚡</text>
+    <text x="84" y="54" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" fill="#F0F6FC">Auto-Detect Engine</text>
+    <text x="28" y="102" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">Detects ID3v2.3, ID3v2.4, ID3v1,</text>
+    <text x="28" y="124" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">and ID3v1.1 automatically.</text>
+    <text x="28" y="160" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">Prioritizes modern ID3v2 tags</text>
+    <text x="28" y="182" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">with seamless ID3v1 fallback.</text>
+    <rect x="28" y="208" width="150" height="26" rx="13" fill="#00F0FF" fill-opacity="0.12"/>
+    <text x="103" y="225" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#00F0FF" text-anchor="middle">reader.c • id3v2.c</text>
+  </g>
+
+  <!-- Card 2: In-Place Tag Editor -->
+  <g transform="translate(430, 30)" filter="url(#fGlow)">
+    <animateTransform attributeName="transform" type="translate" values="430,30; 430,20; 430,30" dur="4s" begin="0.8s" repeatCount="indefinite"/>
+    <rect x="8" y="8" width="340" height="250" rx="16" fill="#8B5CF6" fill-opacity="0.2"/>
+    <rect x="0" y="0" width="340" height="250" rx="16" fill="url(#fBg)" stroke="#8B5CF6" stroke-width="1.5"/>
+    <circle cx="46" cy="48" r="22" fill="#8B5CF6" fill-opacity="0.15" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="46" y="55" font-family="Segoe UI, sans-serif" font-size="20" text-anchor="middle" fill="#C4B5FD">✎</text>
+    <text x="84" y="54" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" fill="#F0F6FC">In-Place Tag Editor</text>
+    <text x="28" y="102" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">Updates Title, Artist, Album, Year,</text>
+    <text x="28" y="124" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">Track, Comment, and Genre.</text>
+    <text x="28" y="160" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">Writes directly via r+b binary</text>
+    <text x="28" y="182" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">streams without audio corruption.</text>
+    <rect x="28" y="208" width="165" height="26" rx="13" fill="#8B5CF6" fill-opacity="0.15"/>
+    <text x="110" y="225" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#C4B5FD" text-anchor="middle">-t -a -A -y -T -C -g</text>
+  </g>
+
+  <!-- Card 3: Synchsafe Bitwise Parser -->
+  <g transform="translate(820, 30)" filter="url(#fGlow)">
+    <animateTransform attributeName="transform" type="translate" values="820,30; 820,20; 820,30" dur="4s" begin="1.6s" repeatCount="indefinite"/>
+    <rect x="8" y="8" width="340" height="250" rx="16" fill="#FF2E93" fill-opacity="0.18"/>
+    <rect x="0" y="0" width="340" height="250" rx="16" fill="url(#fBg)" stroke="#FF2E93" stroke-width="1.5"/>
+    <circle cx="46" cy="48" r="22" fill="#FF2E93" fill-opacity="0.15" stroke="#FF2E93" stroke-width="1.5"/>
+    <text x="46" y="55" font-family="Segoe UI, sans-serif" font-size="20" text-anchor="middle" fill="#FF2E93">⚙</text>
+    <text x="84" y="54" font-family="Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" fill="#F0F6FC">Synchsafe Bitwise</text>
+    <text x="28" y="102" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">Decodes 4-byte 7-bit synchsafe</text>
+    <text x="28" y="124" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">integers with MSB masking.</text>
+    <text x="28" y="160" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">Dynamic frame allocation with</text>
+    <text x="28" y="182" font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#8B949E">clean memory deallocation.</text>
+    <rect x="28" y="208" width="165" height="26" rx="13" fill="#FF2E93" fill-opacity="0.15"/>
+    <text x="110" y="225" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#FF2E93" text-anchor="middle">modify.c • view.c</text>
+  </g>
+</svg>

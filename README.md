@@ -1,47 +1,123 @@
-# MP3 Tag Reader and Editor
+<div align="center">
 
-A command-line tool written in C to view and edit ID3 metadata tags (both ID3v1 and ID3v2) in MP3 audio files. This project was developed as part of Advanced C Programming coursework to practice low-level binary file handling, bitwise operations, memory management, and structured program design.
+<img src="assets/hero.svg" alt="MP3 Tag Reader and Editor 3D Hero Banner" width="100%"/>
 
----
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=00F0FF&center=true&vCenter=true&width=720&lines=Read+%26+Edit+ID3v1+and+ID3v2+Tags+in+Pure+C;Synchsafe+Bitwise+Decoding+%E2%80%A2+Zero+Audio+Corruption;Built+with+Binary+File+I%2FO+%26+Modular+Architecture" alt="Typing SVG" />
+</a>
 
-## Features
+<br/>
 
-- **View Mode**:
-  - Auto-detects tag version (`ID3v2.3`, `ID3v2.4`, `ID3v1`, `ID3v1.1`).
-  - Displays Title, Artist, Album, Year, Track Number, Genre, and Comments.
-  - Prioritizes modern ID3v2 tags and seamlessly falls back to legacy ID3v1 tags.
+![Language](https://img.shields.io/badge/Language-C-00F0FF?style=for-the-badge&logo=c&logoColor=0D1117)
+![Compiler](https://img.shields.io/badge/Compiler-GCC-8B5CF6?style=for-the-badge&logo=gnu&logoColor=white)
+![ID3](https://img.shields.io/badge/ID3-v1%20%7C%20v2.3%20%7C%20v2.4-FF2E93?style=for-the-badge)
+![Repo Stars](https://img.shields.io/github/stars/Sahilhamids/MP3-Tag-Reader-Editor?style=for-the-badge&color=00F0FF&logo=github)
 
-- **Edit / Modify Mode**:
-  - Updates metadata tags directly in-place without corrupting the underlying audio data.
-  - Supports editing Title, Artist, Album, Year, Track Number, Comment, and Genre.
-  - Works with both ID3v1 (fixed 128-byte block) and ID3v2 (tag header and frames).
+</div>
 
----
+<br/>
 
-## Technical Concepts Applied
+A lightweight, high-precision **command-line MP3 metadata engine** written in **C** to inspect and edit **ID3v1 / ID3v1.1** and **ID3v2.3 / ID3v2.4** tags in-place. Developed as part of Advanced C Programming coursework, it combines low-level binary file I/O (`rb` / `r+b`), bitwise synchsafe integer decoding, and dynamic memory management without corrupting underlying audio frames.
 
-1. **Binary File I/O**:
-   - Using `fopen`, `fseek`, `fread`, and `fwrite` in binary modes (`"rb"`, `"r+b"`).
-   - Reading fixed structures at negative offsets (`SEEK_END - 128`) for ID3v1 epilogue tags.
-   - Parsing variable-length headers and frames at the start of the file (`SEEK_SET`) for ID3v2.
+<img src="assets/divider.svg" alt="Divider" width="100%"/>
 
-2. **Bitwise Manipulation**:
-   - Decoding 4-byte **synchsafe integers** (7 bits per byte, MSB masked to avoid audio synchronization false positives) using bit shifts and masks:
-     `size = ((b[0] & 0x7F) << 21) | ((b[1] & 0x7F) << 14) | ((b[2] & 0x7F) << 7) | (b[3] & 0x7F)`
-   - Assembling big-endian 32-bit frame lengths from byte streams.
+## ✨ Features
 
-3. **Dynamic Memory & Pointers**:
-   - Dynamic buffer allocation for variable-length frame content.
-   - Safe string extraction, trailing space/null-padding stripping, and memory cleanup (`free()`).
+<div align="center">
+  <img src="assets/features.svg" alt="Animated 3D Feature Cards" width="100%"/>
+</div>
 
-4. **Modular Architecture**:
-   - Independent modules separated cleanly into header files (`include/`) and implementation files (`.c`).
+- **Auto-Detect Engine**: Automatically detects `ID3v2.3`, `ID3v2.4`, `ID3v1`, and `ID3v1.1` tags, prioritizing modern ID3v2 headers with seamless ID3v1 fallback.
+- **In-Place Tag Editor**: Modifies Title (`-t`), Artist (`-a`), Album (`-A`), Year (`-y`), Track (`-T`), Comment (`-C`), and Genre (`-g`) directly in binary `r+b` mode.
+- **Synchsafe Bitwise Parser**: Decodes 4-byte 7-bit synchsafe integers (`0x7F` MSB-masked) and big-endian 32-bit frame lengths with clean memory deallocation.
 
----
+<img src="assets/divider.svg" alt="Divider" width="100%"/>
 
-## Project Structure
+## 🎬 Live Demo
 
+<div align="center">
+  <img src="assets/demo.svg" alt="Animated Terminal Demo" width="100%"/>
+</div>
+
+<img src="assets/divider.svg" alt="Divider" width="100%"/>
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    CLI["main.c<br/>CLI Dispatcher"] -->|"View (-v / file.mp3)"| Reader["reader.c<br/>Tag Orchestrator"]
+    CLI -->|"Modify (-t -a -A -y -T -C -g)"| Modify["modify.c<br/>In-Place Writer"]
+    Reader -->|"Header = ID3"| V2["id3v2.c<br/>Synchsafe & Frame Parser"]
+    Reader -->|"Fallback: SEEK_END - 128"| V1["id3v1.c<br/>128-Byte Epilogue Parser"]
+    V2 --> View["view.c<br/>Formatted Output & free()"]
+    V1 --> View
+    Modify -->|"r+b Binary Stream"| MP3[("MP3 Audio File")]
 ```
+
+<details>
+<summary><b>Supported ID3v2 Frame Mappings</b></summary>
+
+| Flag | Frame ID | Description |
+| :--- | :--- | :--- |
+| `-t` | `TIT2` | Song Title |
+| `-a` | `TPE1` | Artist |
+| `-A` | `TALB` | Album |
+| `-y` | `TYER` / `TDRC` | Year / Recording Time |
+| `-T` | `TRCK` | Track Number |
+| `-g` | `TCON` | Content / Genre |
+| `-C` | `COMM` | Comment |
+
+</details>
+
+<img src="assets/divider.svg" alt="Divider" width="100%"/>
+
+## 🧰 Tech Stack
+
+<div align="center">
+  <img src="assets/tech-stack.svg" alt="Tech Stack" width="100%"/>
+</div>
+
+<img src="assets/divider.svg" alt="Divider" width="100%"/>
+
+## 🚀 Quick Start
+
+### 1. Compile
+```bash
+gcc -Wall -Wextra -o mp3reader main.c reader.c id3v1.c id3v2.c view.c modify.c
+```
+*(On Windows, use `-o mp3reader.exe`)*
+
+### 2. View Tags
+```bash
+./mp3reader sample.mp3
+# or
+./mp3reader -v sample.mp3
+```
+
+### 3. Modify Tags
+```bash
+./mp3reader -t "New Song Title" sample.mp3
+./mp3reader -a "Artist Name" sample.mp3
+./mp3reader -A "Album Name" sample.mp3
+./mp3reader -y "2024" sample.mp3
+./mp3reader -T "3" sample.mp3
+./mp3reader -C "My Favorite Song" sample.mp3
+./mp3reader -g "Rock" sample.mp3
+```
+
+### 4. Help Menu
+```bash
+./mp3reader -h
+```
+
+<img src="assets/divider.svg" alt="Divider" width="100%"/>
+
+## 📁 Project Structure
+
+<details>
+<summary><b>Click to expand repository tree</b></summary>
+
+```text
 MP3TagReader/
 ├── main.c              # Command-line interface and argument dispatcher
 ├── reader.c            # File validation and metadata parser orchestrator
@@ -55,93 +131,28 @@ MP3TagReader/
 │   ├── id3v2.h         # ID3v2 prototypes
 │   ├── reader.h        # Reader prototypes
 │   └── modify.h        # Tag modifier prototypes
+├── assets/             # Animated 3D SVGs for README
+├── sample.mp3          # Sample MP3 file for testing
 └── NOTES.md            # Detailed technical documentation and spec notes
 ```
 
----
+</details>
 
-## Supported ID3 Frames (ID3v2)
+<img src="assets/divider.svg" alt="Divider" width="100%"/>
 
-| Flag | Frame ID | Description |
-|------|----------|-------------|
-| `-t` | `TIT2`   | Song Title  |
-| `-a` | `TPE1`   | Artist      |
-| `-A` | `TALB`   | Album       |
-| `-y` | `TYER` / `TDRC` | Year / Recording Time |
-| `-T` | `TRCK`   | Track Number|
-| `-g` | `TCON`   | Content / Genre |
-| `-C` | `COMM`   | Comment     |
+## 🗺️ Roadmap
 
----
+- [x] Auto-detect ID3v2.3, ID3v2.4, ID3v1, and ID3v1.1 tags
+- [x] In-place metadata modification for 7 core tag fields
+- [ ] Add `Makefile` for one-command cross-platform builds
+- [ ] Support adding/removing embedded album art (`APIC` frames)
 
-## Compilation
+<img src="assets/divider.svg" alt="Divider" width="100%"/>
 
-Compile using GCC with warnings enabled:
+## 🤝 Contributing
 
-```bash
-gcc -Wall -Wextra -o mp3reader main.c reader.c id3v1.c id3v2.c view.c modify.c
-```
+Contributions, issues, and feature requests are welcome! Feel free to fork the repository and open a pull request.
 
-*(On Windows, you can name the output `mp3reader.exe`)*
-
----
-
-## Usage
-
-### 1. View Metadata
-```bash
-./mp3reader song.mp3
-# or
-./mp3reader -v song.mp3
-```
-
-**Sample Output:**
-```
-========================================
-          MP3 TAG VIEWER                
-========================================
- Version      : ID3v2.3
-----------------------------------------
- Title        : Bohemian Rhapsody
- Artist       : Queen
- Album        : A Night at the Opera
- Year         : 1975
- Track        : 11
- Genre        : Classic Rock
- Comment      : Remastered
-========================================
-```
-
-### 2. Modify Metadata
-Pass the flag, the new value in quotes, and the MP3 file path:
-
-```bash
-# Change title
-./mp3reader -t "New Song Title" song.mp3
-
-# Change artist
-./mp3reader -a "Artist Name" song.mp3
-
-# Change album
-./mp3reader -A "Album Name" song.mp3
-
-# Change year
-./mp3reader -y "2024" song.mp3
-
-# Change track number
-./mp3reader -T "3" song.mp3
-
-# Change comment
-./mp3reader -C "My Favorite Song" song.mp3
-
-# Change genre (index for v1 or name for v2)
-./mp3reader -g "Rock" song.mp3
-```
-
-### 3. Help Menu
-```bash
-./mp3reader -h
-# or
-./mp3reader --help
-```
-
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F0FF,50:8B5CF6,100:FF2E93&height=120&section=footer" width="100%" alt="Animated Footer Wave"/>
+</div>
