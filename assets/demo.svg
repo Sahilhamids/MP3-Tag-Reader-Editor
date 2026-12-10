@@ -37,9 +37,9 @@
       <text x="90" y="174" fill="#F0F6FC" font-weight="700">          MP3 TAG VIEWER</text>
       <text x="90" y="196" fill="#8B5CF6">========================================</text>
       <text x="90" y="218" fill="#E2E8F0"> Version      : <tspan fill="#00F0FF">ID3v2.3</tspan></text>
-      <text x="90" y="240" fill="#E2E8F0"> Title        : <tspan fill="#F0F6FC">Bohemian Rhapsody</tspan></text>
-      <text x="90" y="262" fill="#E2E8F0"> Artist       : <tspan fill="#F0F6FC">Queen</tspan></text>
-      <text x="90" y="284" fill="#E2E8F0"> Album        : <tspan fill="#F0F6FC">A Night at the Opera</tspan></text>
+      <text x="90" y="240" fill="#E2E8F0"> Title        : <tspan fill="#F0F6FC">Blue Eyes</tspan></text>
+      <text x="90" y="262" fill="#E2E8F0"> Artist       : <tspan fill="#F0F6FC">Yo Yo Honey Singh</tspan></text>
+      <text x="90" y="284" fill="#E2E8F0"> Album        : <tspan fill="#F0F6FC">Blue Eyes</tspan></text>
       <text x="90" y="306" fill="#8B5CF6">========================================</text>
     </g>
 
