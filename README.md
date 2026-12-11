@@ -83,7 +83,9 @@ flowchart LR
 
 ### 1. Compile
 ```bash
-gcc -Wall -Wextra -o mp3reader main.c reader.c id3v1.c id3v2.c view.c modify.c
+make
+or 
+gcc -o mp3reader main.c reader.c id3v1.c id3v2.c view.c modify.c
 ```
 *(On Windows, use `-o mp3reader.exe`)*
 
